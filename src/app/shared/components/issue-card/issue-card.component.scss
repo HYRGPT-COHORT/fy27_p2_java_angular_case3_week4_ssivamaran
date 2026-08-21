@@ -1,0 +1,75 @@
+.issue-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  gap: 5px;
+  padding: 9px 10px;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.issue-card:hover,
+.issue-card:focus-visible {
+  border-color: var(--gold-dark);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.card-top {
+  align-items: center;
+  color: var(--text-faint);
+  display: flex;
+  font-size: 10px;
+  justify-content: space-between;
+}
+
+.issue-id {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.issue-summary {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.issue-description {
+  color: var(--text-muted);
+  display: -webkit-box;
+  font-size: 11px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-bottom {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+
+.assignee {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.assignee-name {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

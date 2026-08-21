@@ -1,0 +1,23 @@
+<app-header [showSearch]="true" [(term)]="searchTerm" />
+
+<section class="page">
+  @if (store.loading()) {
+    <app-spinner label="Loading your issues..." />
+  } @else if (store.error(); as message) {
+    <!-- Checked before the empty state, so a backend that is down does not read as
+         "you have no issues". -->
+    <p class="load-error" role="alert">{{ message }}</p>
+  } @else if (store.issues().length === 0) {
+    <app-empty-state message="No Issues Assigned !" />
+  } @else {
+    <app-board
+      [issues]="filteredIssues()"
+      [users]="store.users()"
+      (issueOpened)="openIssue($event)"
+    />
+
+    @if (filteredIssues().length === 0) {
+      <p class="no-match">No issues match your search.</p>
+    }
+  }
+</section>

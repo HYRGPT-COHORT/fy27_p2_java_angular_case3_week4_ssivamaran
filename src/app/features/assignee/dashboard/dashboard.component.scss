@@ -1,0 +1,21 @@
+.page {
+  padding: 16px 18px 26px;
+}
+
+.load-error {
+  background: #fdecea;
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 12.5px;
+  margin: 24px auto;
+  max-width: 520px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.no-match {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 14px;
+  text-align: center;
+}

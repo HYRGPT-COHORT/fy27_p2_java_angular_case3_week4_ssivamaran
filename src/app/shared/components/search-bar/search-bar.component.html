@@ -1,0 +1,12 @@
+<div class="search-bar">
+  <label class="sr-only" for="issue-search">{{ placeholder() }}</label>
+  <input
+    id="issue-search"
+    type="search"
+    autocomplete="off"
+    [placeholder]="placeholder()"
+    [ngModel]="term()"
+    (ngModelChange)="term.set($event)"
+  />
+  <span class="search-icon" aria-hidden="true">&#128269;</span>
+</div>

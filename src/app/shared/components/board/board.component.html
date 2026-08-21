@@ -1,0 +1,26 @@
+<div class="board">
+  @for (column of columns; track column.key) {
+    <section class="board-column">
+      <!-- The accent colour comes from the board constants, so a new column needs no CSS. -->
+      <header class="column-header" [style.border-top-color]="column.accent">
+        <span class="column-icon" aria-hidden="true">{{ column.icon }}</span>
+        <h3 class="column-title">{{ column.label }}</h3>
+        <span class="column-count" [style.background-color]="column.accent">{{
+          issuesIn(column.key).length
+        }}</span>
+      </header>
+
+      <div class="column-body">
+        @for (issue of issuesIn(column.key); track issue.id) {
+          <app-issue-card
+            [issue]="issue"
+            [assignee]="assigneeOf(issue)"
+            (opened)="issueOpened.emit($event)"
+          />
+        } @empty {
+          <p class="column-empty">No issues</p>
+        }
+      </div>
+    </section>
+  }
+</div>

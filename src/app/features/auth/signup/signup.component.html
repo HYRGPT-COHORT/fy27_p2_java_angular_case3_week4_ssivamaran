@@ -1,0 +1,96 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">Issue Tracking System</div>
+
+    <div class="auth-body">
+      <h1 class="auth-heading">Signup</h1>
+
+      <!-- Reactive form: every rule is declared in the component, none in this template. -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+          <label for="name">Name<span class="required">*</span></label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Enter name"
+            formControlName="name"
+            [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
+          />
+          <app-field-error [control]="form.controls.name" label="Name" />
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email address<span class="required">*</span></label>
+          <input
+            id="signup-email"
+            type="email"
+            placeholder="Enter email"
+            autocomplete="email"
+            formControlName="email"
+            [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched"
+          />
+          <app-field-error [control]="form.controls.email" label="Email address" />
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Password<span class="required">*</span></label>
+          <input
+            id="signup-password"
+            type="password"
+            placeholder="Password"
+            autocomplete="new-password"
+            formControlName="password"
+            [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched"
+          />
+          @if (form.controls.password.hasError('pattern') && form.controls.password.touched) {
+            <p class="field-hint-error" role="alert">
+              Password must contain at least one letter and one number.
+            </p>
+          } @else {
+            <app-field-error [control]="form.controls.password" label="Password" />
+          }
+        </div>
+
+        <div class="field">
+          <label for="profile">Profile<span class="required">*</span></label>
+          <input
+            id="profile"
+            type="url"
+            placeholder="Provide profile image url"
+            formControlName="profile"
+            [class.is-invalid]="form.controls.profile.invalid && form.controls.profile.touched"
+          />
+          <app-field-error [control]="form.controls.profile" label="Profile image URL" />
+        </div>
+
+        <div class="field">
+          <label for="signup-role">Role<span class="required">*</span></label>
+          <select
+            id="signup-role"
+            formControlName="role"
+            [class.is-invalid]="form.controls.role.invalid && form.controls.role.touched"
+          >
+            <option value="" disabled>Select your role</option>
+            @for (option of roleOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <app-field-error [control]="form.controls.role" label="Role" />
+        </div>
+
+        @if (errorMessage(); as message) {
+          <p class="form-message" role="alert">{{ message }}</p>
+        }
+
+        <div class="signup-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+            {{ submitting() ? 'Creating...' : 'Signup' }}
+          </button>
+          <button type="button" class="btn btn-ghost" (click)="onReset()">Reset</button>
+        </div>
+      </form>
+
+      <p class="auth-footer">Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+  </div>
+</div>

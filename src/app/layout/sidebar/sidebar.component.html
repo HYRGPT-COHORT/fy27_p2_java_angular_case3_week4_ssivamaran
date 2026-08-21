@@ -1,0 +1,47 @@
+@if (user(); as currentUser) {
+  <aside class="sidebar">
+    <div class="profile">
+      <app-avatar [name]="currentUser.name" [src]="currentUser.profile" [size]="62" />
+      <p class="profile-name">{{ currentUser.name }}</p>
+      <p class="profile-email">{{ currentUser.email }}</p>
+    </div>
+
+    <!-- Project Owners get two counters, Assignees only need the issue count. -->
+    <div class="stats" [class.stats-single]="!isProjectOwner()">
+      @if (isProjectOwner()) {
+        <div class="stat">
+          <span class="stat-value">{{ store.totalProjects() }}</span>
+          <span class="stat-label">Projects<br />Created</span>
+        </div>
+      }
+      <div class="stat">
+        <span class="stat-value">{{ store.totalIssues() }}</span>
+        <span class="stat-label">
+          @if (isProjectOwner()) {
+            Issues<br />Created
+          } @else {
+            Issues Assigned
+          }
+        </span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      @for (item of navItems(); track item.link) {
+        <a
+          class="nav-link"
+          [routerLink]="item.link"
+          routerLinkActive="nav-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="logout" (click)="logout()">
+      <span aria-hidden="true">&#9094;</span> Logout
+    </button>
+  </aside>
+}

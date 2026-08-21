@@ -1,0 +1,76 @@
+<app-header />
+
+<section class="page">
+  <h2 class="page-title">Create Project</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="projectName">Project Name<span class="required">*</span></label>
+        <input
+          id="projectName"
+          type="text"
+          maxlength="150"
+          placeholder="Enter project name"
+          formControlName="projectName"
+          [class.is-invalid]="
+            form.controls.projectName.invalid && form.controls.projectName.touched
+          "
+        />
+        <app-field-error [control]="form.controls.projectName" label="Project name" />
+      </div>
+
+      <div class="field">
+        <label for="projectOwner">Project Owner<span class="required">*</span></label>
+        <select
+          id="projectOwner"
+          formControlName="projectOwner"
+          [class.is-invalid]="
+            form.controls.projectOwner.invalid && form.controls.projectOwner.touched
+          "
+        >
+          <option [value]="0" disabled>Select project owner</option>
+          @for (owner of owners(); track owner.userId) {
+            <option [value]="owner.userId">{{ owner.name }}</option>
+          }
+        </select>
+        <app-field-error [control]="form.controls.projectOwner" label="Project owner" />
+      </div>
+
+      <div class="field">
+        <label for="startDate">Project Start Date<span class="required">*</span></label>
+        <input
+          id="startDate"
+          type="date"
+          formControlName="startDate"
+          [class.is-invalid]="form.controls.startDate.invalid && form.controls.startDate.touched"
+        />
+        <app-field-error [control]="form.controls.startDate" label="Start date" />
+      </div>
+
+      <div class="field">
+        <label for="endDate">Project End Date<span class="required">*</span></label>
+        <input
+          id="endDate"
+          type="date"
+          formControlName="endDate"
+          [class.is-invalid]="form.controls.endDate.invalid && form.controls.endDate.touched"
+        />
+        <app-field-error [control]="form.controls.endDate" label="End date" />
+      </div>
+    </div>
+
+    @if (errorMessage(); as message) {
+      <p class="form-message" role="alert">{{ message }}</p>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+        {{ submitting() ? 'Creating...' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-ghost" [disabled]="submitting()" (click)="onReset()">
+        Reset
+      </button>
+    </div>
+  </form>
+</section>

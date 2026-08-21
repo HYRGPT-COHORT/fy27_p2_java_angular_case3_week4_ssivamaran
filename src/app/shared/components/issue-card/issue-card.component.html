@@ -1,0 +1,21 @@
+<!-- A button rather than a div so the card is reachable by keyboard and screen readers. -->
+<button type="button" class="issue-card" (click)="open()">
+  <span class="card-top">
+    <span class="issue-id">#{{ issue().id }}</span>
+    <span class="issue-date">{{ issue().createdOn | dmyDate }}</span>
+  </span>
+
+  <span class="issue-summary">{{ issue().summary }}</span>
+
+  @if (issue().description; as description) {
+    <span class="issue-description">{{ description }}</span>
+  }
+
+  <span class="card-bottom">
+    <span class="assignee">
+      <app-avatar [name]="assigneeName()" [src]="assignee()?.profile ?? null" [size]="20" />
+      <span class="assignee-name">{{ assigneeName() }}</span>
+    </span>
+    <span [class]="priorityClass()">{{ issue().priority | priorityLabel }}</span>
+  </span>
+</button>

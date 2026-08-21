@@ -1,0 +1,153 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="form-grid">
+    <div class="field">
+      <label for="summary">Summary<span class="required">*</span></label>
+      <input
+        id="summary"
+        type="text"
+        maxlength="100"
+        placeholder="Enter summary"
+        formControlName="summary"
+        [class.is-invalid]="form.controls.summary.invalid && form.controls.summary.touched"
+      />
+      <app-field-error [control]="form.controls.summary" label="Summary" />
+    </div>
+
+    <div class="field">
+      <label for="type">Type<span class="required">*</span></label>
+      <select
+        id="type"
+        formControlName="type"
+        [class.is-invalid]="form.controls.type.invalid && form.controls.type.touched"
+      >
+        @for (option of typeOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.type" label="Type" />
+    </div>
+
+    <div class="field">
+      <label for="projectId">Project<span class="required">*</span></label>
+      <select
+        id="projectId"
+        formControlName="projectId"
+        [class.is-invalid]="form.controls.projectId.invalid && form.controls.projectId.touched"
+      >
+        <option [value]="0" disabled>Select project</option>
+        @for (project of projects(); track project.id) {
+          <option [value]="project.id">{{ project.projectName }}</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.projectId" label="Project" />
+    </div>
+
+    <div class="field">
+      <label for="priority">Priority<span class="required">*</span></label>
+      <select
+        id="priority"
+        formControlName="priority"
+        [class.is-invalid]="form.controls.priority.invalid && form.controls.priority.touched"
+      >
+        @for (option of priorityOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.priority" label="Priority" />
+    </div>
+
+    <div class="field span-2">
+      <label for="description">Description<span class="required">*</span></label>
+      <textarea
+        id="description"
+        rows="3"
+        maxlength="500"
+        placeholder="Enter description"
+        formControlName="description"
+        [class.is-invalid]="
+          form.controls.description.invalid && form.controls.description.touched
+        "
+      ></textarea>
+      <app-field-error [control]="form.controls.description" label="Description" />
+    </div>
+
+    <div class="field">
+      <label for="assigneeId">Assignee<span class="required">*</span></label>
+      <select
+        id="assigneeId"
+        formControlName="assigneeId"
+        [class.is-invalid]="form.controls.assigneeId.invalid && form.controls.assigneeId.touched"
+      >
+        <option [value]="0" disabled>Select assignee</option>
+        @for (person of users(); track person.userId) {
+          <option [value]="person.userId">{{ person.name }}</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.assigneeId" label="Assignee" />
+    </div>
+
+    <div class="field">
+      <label for="tags">Tags</label>
+      <input
+        id="tags"
+        type="text"
+        maxlength="100"
+        placeholder="Enter tags"
+        formControlName="tags"
+        [class.is-invalid]="form.controls.tags.invalid && form.controls.tags.touched"
+      />
+      <app-field-error [control]="form.controls.tags" label="Tags" />
+    </div>
+
+    <div class="field">
+      <label for="sprint">Sprint<span class="required">*</span></label>
+      <!-- Text with a numeric keypad rather than type="number": the control is declared
+           as a string, and Angular's number accessor would hand back a number instead. -->
+      <input
+        id="sprint"
+        type="text"
+        inputmode="numeric"
+        placeholder="Enter sprint"
+        formControlName="sprint"
+        [class.is-invalid]="form.controls.sprint.invalid && form.controls.sprint.touched"
+      />
+      <app-field-error [control]="form.controls.sprint" label="Sprint" />
+    </div>
+
+    <div class="field">
+      <label for="storyPoint">Story Point<span class="required">*</span></label>
+      <input
+        id="storyPoint"
+        type="text"
+        inputmode="numeric"
+        placeholder="Enter story points"
+        formControlName="storyPoint"
+        [class.is-invalid]="form.controls.storyPoint.invalid && form.controls.storyPoint.touched"
+      />
+      <app-field-error [control]="form.controls.storyPoint" label="Story point" />
+    </div>
+
+    <div class="field">
+      <label for="status">Status<span class="required">*</span></label>
+      <select
+        id="status"
+        formControlName="status"
+        [class.is-invalid]="form.controls.status.invalid && form.controls.status.touched"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.status" label="Status" />
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || pending()">
+      {{ pending() ? 'Saving...' : submitLabel() }}
+    </button>
+    <button type="button" class="btn btn-ghost" [disabled]="pending()" (click)="onReset()">
+      Reset
+    </button>
+  </div>
+</form>

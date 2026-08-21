@@ -1,0 +1,19 @@
+@if (showImage()) {
+  <img
+    class="avatar"
+    [src]="src()"
+    [alt]="name()"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    (error)="onError()"
+  />
+} @else {
+  <span
+    class="avatar avatar-initials"
+    [attr.aria-label]="name()"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    [style.font-size.px]="size() * 0.4"
+    >{{ initials() }}</span
+  >
+}

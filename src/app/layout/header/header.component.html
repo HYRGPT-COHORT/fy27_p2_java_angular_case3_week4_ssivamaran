@@ -1,0 +1,6 @@
+<header class="topbar">
+  @if (showSearch()) {
+    <app-search-bar [(term)]="term" />
+  }
+  <span class="app-title">{{ title() }}</span>
+</header>

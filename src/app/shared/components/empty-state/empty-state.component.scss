@@ -1,0 +1,19 @@
+.empty-state {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-message {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+a.btn {
+  text-decoration: none;
+}

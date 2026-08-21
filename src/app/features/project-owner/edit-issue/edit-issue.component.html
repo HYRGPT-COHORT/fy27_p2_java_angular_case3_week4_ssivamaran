@@ -1,0 +1,22 @@
+<app-header title="Deloitte Engineering" />
+
+<section class="page">
+  <h2 class="page-title">Edit Issue</h2>
+
+  @if (loading()) {
+    <app-spinner label="Loading issue..." />
+  } @else if (issue(); as current) {
+    <app-issue-form
+      [projects]="projects()"
+      [users]="users()"
+      [initial]="current"
+      submitLabel="Edit"
+      [pending]="submitting()"
+      (submitted)="onSubmit($event)"
+    />
+  }
+
+  @if (errorMessage(); as message) {
+    <p class="form-message" role="alert">{{ message }}</p>
+  }
+</section>

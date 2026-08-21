@@ -1,0 +1,91 @@
+<app-header [showSearch]="true" [(term)]="searchTerm" />
+
+<section class="page">
+  @if (store.loading()) {
+    <app-spinner label="Loading your dashboard..." />
+  } @else if (store.error(); as message) {
+    <!-- Checked before the empty state, so a backend that is down does not read as
+         "you have no projects". -->
+    <p class="load-error" role="alert">{{ message }}</p>
+  } @else if (store.projects().length === 0) {
+    <!-- The "No Projects Available" screen from the case study. -->
+    <app-empty-state
+      message="No Projects Available !"
+      actionLabel="Create Project"
+      actionLink="/owner/projects/new"
+    />
+  } @else {
+    <h2 class="page-title">PROJECT DASHBOARD</h2>
+
+    <div class="project-summary">
+      <div class="field">
+        <label for="project-select">Project Name</label>
+        <select
+          id="project-select"
+          [value]="selectedProjectId()"
+          (change)="onProjectChange($any($event.target).value)"
+        >
+          @for (project of store.projects(); track project.id) {
+            <option [value]="project.id">{{ project.projectName }}</option>
+          }
+        </select>
+      </div>
+
+      <p class="owner-line">
+        <span class="owner-label">Project Owner Name:</span>
+        <span class="owner-value">{{ ownerName() }}</span>
+      </p>
+
+      @if (selectedProject(); as project) {
+        <p class="date-line">
+          Start Date: {{ project.startDate | dmyDate }} | End Date:
+          {{ project.endDate | dmyDate }}
+        </p>
+      }
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label for="assignee-filter">Filter by Assignee</label>
+        <select
+          id="assignee-filter"
+          [value]="assigneeFilter()"
+          (change)="onAssigneeChange($any($event.target).value)"
+        >
+          <option [value]="all">All</option>
+          @for (person of assigneeOptions(); track person.userId) {
+            <option [value]="person.userId">{{ person.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="priority-filter">Filter by Priority</label>
+        <select
+          id="priority-filter"
+          [value]="priorityFilter()"
+          (change)="onPriorityChange($any($event.target).value)"
+        >
+          <option [value]="all">All</option>
+          @for (option of priorityOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (loadingIssues()) {
+      <app-spinner label="Loading issues..." />
+    } @else {
+      <app-board
+        [issues]="filteredIssues()"
+        [users]="store.users()"
+        (issueOpened)="openIssue($event)"
+      />
+
+      @if (issues().length > 0 && filteredIssues().length === 0) {
+        <p class="no-match">No issues match the current search or filters.</p>
+      }
+    }
+  }
+</section>

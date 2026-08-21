@@ -1,0 +1,18 @@
+.topbar {
+  align-items: center;
+  background: var(--gold);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding: 6px 16px;
+}
+
+.app-title {
+  color: #1f2329;
+  font-size: 13px;
+  font-weight: 700;
+  /* Pushed right even when the search bar is absent. */
+  margin-left: auto;
+  white-space: nowrap;
+}

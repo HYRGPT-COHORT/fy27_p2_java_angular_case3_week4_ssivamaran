@@ -1,0 +1,81 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">Issue Tracking System</div>
+
+    <div class="auth-body">
+      <h1 class="auth-heading">Login</h1>
+
+      <!-- Template driven form: validity comes from the directives below, not from code. -->
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+        <div class="field">
+          <label for="email">Email address<span class="required">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter email"
+            autocomplete="email"
+            required
+            email
+            [(ngModel)]="model.email"
+            #email="ngModel"
+            [class.is-invalid]="email.invalid && (email.dirty || email.touched)"
+          />
+          <app-field-error [control]="email.control" label="Email address" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password<span class="required">*</span></label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+            minlength="6"
+            [(ngModel)]="model.password"
+            #password="ngModel"
+            [class.is-invalid]="password.invalid && (password.dirty || password.touched)"
+          />
+          <app-field-error [control]="password.control" label="Password" />
+        </div>
+
+        <div class="field">
+          <label for="role">Role<span class="required">*</span></label>
+          <select
+            id="role"
+            name="role"
+            required
+            [(ngModel)]="model.role"
+            #role="ngModel"
+            [class.is-invalid]="role.invalid && (role.dirty || role.touched)"
+          >
+            <option value="" disabled>Select your role</option>
+            @for (option of roleOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <app-field-error [control]="role.control" label="Role" />
+        </div>
+
+        @if (errorMessage(); as message) {
+          <p class="form-message" role="alert">{{ message }}</p>
+        }
+
+        <!-- Disabled while the form is invalid and while the request is in flight. -->
+        <button
+          type="submit"
+          class="btn btn-primary auth-submit"
+          [disabled]="loginForm.invalid || submitting()"
+        >
+          {{ submitting() ? 'Signing in...' : 'Login' }}
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Don&apos;t have an account? <a routerLink="/signup">Signup</a>
+      </p>
+    </div>
+  </div>
+</div>

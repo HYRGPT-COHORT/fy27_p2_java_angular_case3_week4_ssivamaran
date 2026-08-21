@@ -1,0 +1,81 @@
+<app-header />
+
+<section class="page">
+  <nav class="breadcrumb">
+    <a routerLink="/owner/dashboard">Project Board</a>
+    <span class="crumb-sep">/</span>
+    <span>Issue Details</span>
+  </nav>
+
+  @if (loading()) {
+    <app-spinner label="Loading issue..." />
+  } @else if (errorMessage(); as message) {
+    <p class="form-message" role="alert">{{ message }}</p>
+  } @else if (issue(); as current) {
+    <h1 class="issue-title">{{ current.summary }}</h1>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="block">
+          <h3 class="block-heading">Description :</h3>
+          <p class="description">{{ current.description || 'No description provided.' }}</p>
+        </section>
+
+        <section class="block">
+          <h3 class="block-heading">Details</h3>
+          <dl class="detail-list">
+            <div class="detail-row">
+              <dt>Type:</dt>
+              <dd>{{ current.type }}</dd>
+              <dt class="right">Sprint:</dt>
+              <dd>{{ current.sprint || '-' }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Tags:</dt>
+              <dd>
+                @for (tag of tagList(); track tag) {
+                  <span class="tag">{{ tag }}</span>
+                } @empty {
+                  <span class="muted">-</span>
+                }
+              </dd>
+              <dt class="right">Priority:</dt>
+              <dd>{{ current.priority }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Story Points:</dt>
+              <dd>{{ current.storyPoint ?? '-' }}</dd>
+              <dt class="right"></dt>
+              <dd></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <aside class="detail-side">
+        <a class="btn btn-ghost edit-link" [routerLink]="['/owner/issues', current.id, 'edit']">
+          Edit Issue
+        </a>
+
+        <dl class="side-list">
+          <div class="side-row">
+            <dt>Status:</dt>
+            <dd class="status">{{ current.status | statusLabel }}</dd>
+          </div>
+          <div class="side-row">
+            <dt>Assignee:</dt>
+            <dd class="assignee">{{ assigneeName() }}</dd>
+          </div>
+          <div class="side-row">
+            <dt>Created On:</dt>
+            <dd>{{ current.createdOn | dmyDate }}</dd>
+          </div>
+          <div class="side-row">
+            <dt>Last Updated:</dt>
+            <dd>{{ current.lastUpdated | dmyDate }}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  }
+</section>

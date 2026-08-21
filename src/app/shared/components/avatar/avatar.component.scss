@@ -1,0 +1,19 @@
+:host {
+  display: inline-flex;
+  flex: none;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-initials {
+  align-items: center;
+  background: var(--gold);
+  color: #1f2329;
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1;
+}

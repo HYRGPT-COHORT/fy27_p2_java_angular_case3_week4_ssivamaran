@@ -1,0 +1,26 @@
+<app-header />
+
+<section class="page">
+  <h2 class="page-title">Create Issue</h2>
+
+  @if (projects().length === 0) {
+    <!-- An issue must belong to a project, so there is nothing to fill in yet. -->
+    <app-empty-state
+      message="Create a project before raising an issue."
+      actionLabel="Create Project"
+      actionLink="/owner/projects/new"
+    />
+  } @else {
+    <app-issue-form
+      [projects]="projects()"
+      [users]="users()"
+      submitLabel="Create"
+      [pending]="submitting()"
+      (submitted)="onSubmit($event)"
+    />
+
+    @if (errorMessage(); as message) {
+      <p class="form-message" role="alert">{{ message }}</p>
+    }
+  }
+</section>

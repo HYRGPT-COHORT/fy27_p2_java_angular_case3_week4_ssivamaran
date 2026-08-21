@@ -1,0 +1,105 @@
+.page {
+  padding: 12px 18px 26px;
+}
+
+.breadcrumb {
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  padding-bottom: 7px;
+}
+
+.crumb-sep {
+  color: var(--text-faint);
+  margin: 0 5px;
+}
+
+.issue-title {
+  background: #fafbfc;
+  border-bottom: 1px solid var(--border);
+  color: var(--gold-dark);
+  font-size: 19px;
+  padding: 12px 14px;
+}
+
+.detail-top {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  padding-top: 14px;
+}
+
+@media (max-width: 700px) {
+  .detail-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.block-heading {
+  color: var(--success);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.description {
+  color: var(--text);
+  font-size: 12.5px;
+  margin: 0;
+  max-width: 46ch;
+}
+
+.status-field {
+  margin: 0;
+}
+
+.status-select {
+  border: 1px solid var(--testing);
+  border-radius: 3px;
+  font-size: 11.5px;
+  padding: 5px 8px;
+}
+
+.block {
+  margin-top: 20px;
+}
+
+.detail-list {
+  margin: 0;
+  max-width: 560px;
+}
+
+.detail-row {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 90px minmax(0, 1fr) 70px 90px;
+  margin-bottom: 6px;
+}
+
+.detail-row dt {
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.detail-row dd {
+  font-size: 11.5px;
+  margin: 0;
+}
+
+.detail-row .right {
+  text-align: right;
+}
+
+.save-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.form-message {
+  background: #fdecea;
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 12px;
+  margin: 16px 0 0;
+  padding: 8px 11px;
+}
